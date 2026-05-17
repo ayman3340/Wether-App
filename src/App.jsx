@@ -122,14 +122,15 @@ function App() {
 
   return (
     <div
-  dir={nowLang === "ar" ? "rtl" : "ltr"}
-  style={{
-    backgroundImage: `url('https://images.unsplash.com/photo-1534088568595-a066f410bcda?w=1920&q=80')`,
-    backgroundSize: "cover",
-    backgroundPosition: "center",
-    backgroundRepeat: "no-repeat",
-  }}
-  className="h-screen w-full">
+      dir={nowLang === "ar" ? "rtl" : "ltr"}
+      style={{
+        backgroundImage: `url('https://images.unsplash.com/photo-1534088568595-a066f410bcda?w=1920&q=80')`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
+      }}
+      className="h-screen w-full"
+    >
       {loading ? (
         <div
           className="flex justify-center items-center h-screen"
@@ -155,127 +156,159 @@ function App() {
         </div>
       ) : (
         <div className="container flex flex-col justify-center items-center mx-auto h-dvh text-white">
-{/* Header */}
-<header className="flex justify-between items-center w-full px-3 my-2 md:w-3/4 md:mx-auto">
-  <div className="flex w-full gap-1 md:gap-2">
-    <input
-      value={InputData}
-      type="text"
-      placeholder={t.placeholder}
-      className="border p-2 md:p-3 w-full border-white/30 rounded-md backdrop-blur-md bg-white/10 placeholder:text-white/70 text-white outline-none focus:border-white/60 transition-all text-sm md:text-base"
-      onChange={handleChange}
-      onKeyDown={(e) => { if (e.key === "Enter") handlerEnter(); }}
-    />
-    <button
-      onClick={handlerEnter}
-      className="border px-3 md:px-6 py-2 md:py-3 border-white/30 text-white rounded-md backdrop-blur-md bg-white/10 hover:bg-white/25 transition-all duration-300 cursor-pointer whitespace-nowrap text-sm md:text-base"
-    >
-      {t.search}
-    </button>
-    <button
-      onClick={changeLang}
-      className="border px-3 md:px-4 py-2 md:py-3 border-white/30 text-white rounded-md backdrop-blur-md bg-white/10 hover:bg-white/25 transition-all duration-300 cursor-pointer text-sm md:text-base"
-    >
-      {nowLang === "ar" ? "EN" : "AR"}
-    </button>
-  </div>
-</header>
+          {/* Header */}
+          <header className="flex justify-between items-center w-full px-3 my-2 md:w-3/4 md:mx-auto">
+            <div className="flex w-full gap-1 md:gap-2">
+              <input
+                value={InputData}
+                type="text"
+                placeholder={t.placeholder}
+                className="border p-2 md:p-3 w-full border-white/30 rounded-md backdrop-blur-md bg-white/10 placeholder:text-white/70 text-white outline-none focus:border-white/60 transition-all text-sm md:text-base"
+                onChange={handleChange}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") handlerEnter();
+                }}
+              />
+              <button
+                onClick={handlerEnter}
+                className="border px-3 md:px-6 py-2 md:py-3 border-white/30 text-white rounded-md backdrop-blur-md bg-white/10 hover:bg-white/25 transition-all duration-300 cursor-pointer whitespace-nowrap text-sm md:text-base"
+              >
+                {t.search}
+              </button>
+              <button
+                onClick={changeLang}
+                className="border px-3 md:px-4 py-2 md:py-3 border-white/30 text-white rounded-md backdrop-blur-md bg-white/10 hover:bg-white/25 transition-all duration-300 cursor-pointer text-sm md:text-base"
+              >
+                {nowLang === "ar" ? "EN" : "AR"}
+              </button>
+            </div>
+          </header>
 
-{/* Main */}
-<main className="flex flex-row justify-center w-full px-3 md:w-3/4 md:mx-auto gap-2 md:gap-4">
-  {/* البطاقات اليسار */}
-  <div className="flex flex-col justify-center w-1/2">
-    <ul className="grid grid-cols-2 gap-1 md:gap-3 h-full">
-      <li className={cardClass}>
-        <span className="text-xs md:text-sm opacity-80">{t.sunrise}</span>
-        <WiSunrise className="text-4xl md:text-8xl" />
-        <div className="text-center text-xs md:text-3xl">
-          {new Date(weatherOfTheCity?.sys?.sunrise * 1000)
-            .toLocaleTimeString(nowLang === "ar" ? "ar-EG" : "en-US")}
-        </div>
-      </li>
+          {/* Main */}
+          <main className="flex flex-row justify-center w-full px-3 md:w-3/4 md:mx-auto gap-2 md:gap-4">
+            {/* البطاقات اليسار */}
+            <div className="flex flex-col justify-center w-1/2">
+              <ul className="grid grid-cols-2 gap-1 md:gap-3 h-full">
+                <li className={cardClass}>
+                  <span className="text-xs md:text-sm opacity-80">
+                    {t.sunrise}
+                  </span>
+                  <WiSunrise className="text-4xl md:text-8xl" />
+                  <div className="text-center text-xs md:text-3xl">
+                    {new Date(
+                      weatherOfTheCity?.sys?.sunrise * 1000,
+                    ).toLocaleTimeString(nowLang === "ar" ? "ar-EG" : "en-US")}
+                  </div>
+                </li>
 
-      <li className={cardClass}>
-        <span className="text-xs md:text-sm opacity-80">{t.sunset}</span>
-        <WiSunset className="text-4xl md:text-8xl" />
-        <div className="text-center text-xs md:text-3xl">
-          {new Date(weatherOfTheCity?.sys?.sunset * 1000)
-            .toLocaleTimeString(nowLang === "ar" ? "ar-EG" : "en-US")}
-        </div>
-      </li>
+                <li className={cardClass}>
+                  <span className="text-xs md:text-sm opacity-80">
+                    {t.sunset}
+                  </span>
+                  <WiSunset className="text-4xl md:text-8xl" />
+                  <div className="text-center text-xs md:text-3xl">
+                    {new Date(
+                      weatherOfTheCity?.sys?.sunset * 1000,
+                    ).toLocaleTimeString(nowLang === "ar" ? "ar-EG" : "en-US")}
+                  </div>
+                </li>
 
-      <li className={cardClass}>
-        <span className="text-xs md:text-sm opacity-80">{t.humidity}</span>
-        <WiHumidity className="text-4xl md:text-8xl" />
-        <span className="text-center text-xs md:text-3xl">
-          {weatherOfTheCity?.main?.humidity}%
-        </span>
-      </li>
+                <li className={cardClass}>
+                  <span className="text-xs md:text-sm opacity-80">
+                    {t.humidity}
+                  </span>
+                  <WiHumidity className="text-4xl md:text-8xl" />
+                  <span className="text-center text-xs md:text-3xl">
+                    {weatherOfTheCity?.main?.humidity}%
+                  </span>
+                </li>
 
-      <li className={cardClass}>
-        <span className="text-xs md:text-sm opacity-80">{t.pressure}</span>
-        <WiBarometer className="text-4xl md:text-8xl" />
-        <span className="text-center text-xs md:text-3xl">
-          {weatherOfTheCity?.main?.pressure}{" "}
-          <span className="text-xs">{nowLang === "en" ? "hPa" : "هكتوباسكال"}</span>
-        </span>
-      </li>
-    </ul>
-  </div>
+                <li className={cardClass}>
+                  <span className="text-xs md:text-sm opacity-80">
+                    {t.pressure}
+                  </span>
+                  <WiBarometer className="text-4xl md:text-8xl" />
+                  <span className="text-center text-xs md:text-3xl">
+                    {weatherOfTheCity?.main?.pressure}{" "}
+                    <span className="text-xs">
+                      {nowLang === "en" ? "hPa" : "هكتوباسكال"}
+                    </span>
+                  </span>
+                </li>
+              </ul>
+            </div>
 
-  {/* البطاقات اليمين */}
-  <div className="flex flex-col justify-between items-center w-1/2 gap-1 md:gap-3">
-    <div className={`${cardClass} py-2 md:py-5`}>
-      <h1 className="text-sm md:text-4xl font-semibold">{weatherOfTheCity?.name}</h1>
-      {weatherOfTheCity?.weather?.map((e, i) => (
-        <div key={i} className="flex flex-col items-center">
-          <h2 className="hidden sm:block text-xl md:text-2xl text-center">{e.main}</h2>
-          <Icon
-            icon={getWeatherIcon(e.icon)}
-            width={window.innerWidth < 768 ? "70" : "120"}
-            height={window.innerWidth < 768 ? "70" : "120"}
-          />
-          <span className="text-sm md:text-3xl text-center my-1">
-            {weatherOfTheCity?.main?.temp
-              ? (weatherOfTheCity.main.temp - 273.15).toFixed()
-              : 0}°C
-          </span>
-          <p className="text-xs md:text-lg text-center opacity-90">{e.description}</p>
-        </div>
-      ))}
-    </div>
+            {/* البطاقات اليمين */}
+            <div className="flex flex-col justify-between items-center w-1/2 gap-1 md:gap-3">
+              <div className={`${cardClass} py-2 md:py-5`}>
+                <h1 className="text-sm md:text-4xl font-semibold">
+                  {weatherOfTheCity?.name}
+                </h1>
+                {weatherOfTheCity?.weather?.map((e, i) => (
+                  <div key={i} className="flex flex-col items-center">
+                    <h2 className="hidden sm:block text-xl md:text-2xl text-center">
+                      {e.main}
+                    </h2>
+                    <Icon
+                      icon={getWeatherIcon(e.icon)}
+                      width={window.innerWidth < 768 ? "70" : "120"}
+                      height={window.innerWidth < 768 ? "70" : "120"}
+                    />
+                    <span className="text-sm md:text-3xl text-center my-1">
+                      {weatherOfTheCity?.main?.temp
+                        ? (weatherOfTheCity.main.temp - 273.15).toFixed()
+                        : 0}
+                      °C
+                    </span>
+                    <p className="text-xs md:text-lg text-center opacity-90">
+                      {e.description}
+                    </p>
+                  </div>
+                ))}
+              </div>
 
-    <div className={`${cardClass} py-2 md:py-5`}>
-      <span className="text-xs md:text-sm opacity-80">{t.wind}</span>
-      <WiStrongWind className="text-4xl md:text-8xl" />
-      <span className="text-center text-xs md:text-3xl">
-        {weatherOfTheCity?.wind?.speed}{" "}
-        {nowLang === "en" ? "m/s" : "م/ث"}
-      </span>
-    </div>
+              <div className={`${cardClass} py-2 md:py-5`}>
+                <span className="text-xs md:text-sm opacity-80">{t.wind}</span>
+                <WiStrongWind className="text-4xl md:text-8xl" />
+                <span className="text-center text-xs md:text-3xl">
+                  {weatherOfTheCity?.wind?.speed}{" "}
+                  {nowLang === "en" ? "m/s" : "م/ث"}
+                </span>
+              </div>
 
-    {/* Footer */}
-    <div dir="ltr" className="w-full rounded-md backdrop-blur-md bg-white/10 border border-white/20 p-2 md:p-4">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-1 md:gap-2">
-          <span className="text-sm md:text-xl">🎨</span>
-          <div>
-            <p className="text-xs opacity-60 uppercase tracking-widest hidden md:block">Designed by</p>
-            <p className="font-bold text-xs md:text-sm">AYMAN KAMAL</p>
-          </div>
-        </div>
-        <div className="w-px h-6 bg-white/20" />
-        <div className="hidden sm:flex  items-center gap-1 md:gap-2">
-          <span className="text-sm md:text-xl">⛅</span>
-          <div>
-            <p className="text-xs opacity-60 uppercase tracking-widest hidden md:block">Powered by</p>
-            <p className=" font-bold text-xs md:text-sm">WeatherApi</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</main>
+              {/* Footer */}
+              <div
+                dir="ltr"
+                className="w-full rounded-md backdrop-blur-md bg-white/10 border border-white/20 p-2 md:p-4"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-1 md:gap-2">
+                    <span className="text-sm md:text-xl">🎨</span>
+                    <div>
+                      <p className="text-xs opacity-60 uppercase tracking-widest hidden md:block">
+                        Designed by
+                      </p>
+                      <p className="font-bold text-xs md:text-sm">
+                        AYMAN KAMAL
+                      </p>
+                    </div>
+                  </div>
+                  <div className="w-px h-6 bg-white/20" />
+                  <div className="hidden sm:flex  items-center gap-1 md:gap-2">
+                    <span className="text-sm md:text-xl">⛅</span>
+                    <div>
+                      <p className="text-xs opacity-60 uppercase tracking-widest hidden md:block">
+                        Powered by
+                      </p>
+                      <p className=" font-bold text-xs md:text-sm">
+                        WeatherApi
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </main>
         </div>
       )}
       <ToastContainer
